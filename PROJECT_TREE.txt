@@ -1,0 +1,105 @@
+﻿CrisisSense AI - Complete Project Structure
+
+Folder PATH listing for volume Windows
+Volume serial number is 46C8-E9DC
+C:.
+|   .env.example
+|   .eslintrc.json
+|   .gitignore
+|   .prettierrc
+|   ARCHITECTURE.md
+|   CONTRIBUTING.md
+|   DEPLOYMENT.md
+|   FILE_MANIFEST.md
+|   HACKATHON_SUBMISSION.md
+|   LICENSE
+|   next.config.js
+|   package.json
+|   postcss.config.js
+|   PROJECT_SUMMARY.md
+|   PROJECT_TREE.txt
+|   QUICKSTART.md
+|   README.md
+|   tailwind.config.ts
+|   tsconfig.json
+|   
++---.kiro
+|   +---hooks
+|   |       generate-docs.yaml
+|   |       on-build.yaml
+|   |       on-save.yaml
+|   |       
+|   +---specs
+|   |       app-architecture.md
+|   |       ar-forecast.md
+|   |       blockchain.md
+|   |       crisis-engine.md
+|   |       dashboard.md
+|   |       log-system.md
+|   |       simulation.md
+|   |       
+|   \---steering
+|           code-style.md
+|           product-style.md
+|           ui-style.md
+|           
++---.vscode
+|       settings.json
+|       
++---ai
+|       analyzer.ts
+|       crisisPredictor.ts
+|       engine.ts
+|       severityExplainer.ts
+|       simulation.ts
+|       
++---app
+|   |   globals.css
+|   |   layout.tsx
+|   |   page.tsx
+|   |   
+|   +---api
+|   |   +---addLog
+|   |   |       route.ts
+|   |   |       
+|   |   +---getLogs
+|   |   |       route.ts
+|   |   |       
+|   |   \---mintSnapshot
+|   |           route.ts
+|   |           
+|   +---ar-viewer
+|   |       page.tsx
+|   |       
+|   +---dashboard
+|   |       page.tsx
+|   |       
+|   +---history
+|   |       page.tsx
+|   |       
+|   \---log
+|           page.tsx
+|           
++---blockchain
+|       contract.sol
+|       mintSnapshot.ts
+|       
++---components
+|       ARForecast.tsx
+|       CheckInForm.tsx
+|       Heatmap.tsx
+|       InsightCard.tsx
+|       LogList.tsx
+|       SeverityCard.tsx
+|       SnapshotTimeline.tsx
+|       TrendChart.tsx
+|       
++---data
+|       storage.ts
+|       
++---public
+|       robots.txt
+|       
+\---types
+        index.ts
+        

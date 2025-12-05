@@ -1,0 +1,40 @@
+name: Test Runner
+description: Run comprehensive test suite with coverage reporting
+version: 1.0.0
+
+trigger:
+  type: manual
+  label: "Run Tests"
+
+actions:
+  - type: command
+    name: Run Test Suite
+    command: npm test
+    continueOnError: true
+    
+  - type: message
+    content: |
+      CrisisSense AI Test Results
+      
+      **Test Suites:**
+      - `tests/predictCrisis.test.ts` - Crisis prediction engine
+      - `tests/analyzer.test.ts` - Stress analysis functions
+      - `tests/simulateWeek.test.ts` - Behavioral simulation
+      
+      **Coverage Areas:**
+      - AI algorithm accuracy
+      - Edge cases (empty data, invalid inputs)
+      - Trend detection
+      - Forecast generation
+      - Anomaly detection
+      
+      **Running Additional Checks:**
+      - Type safety: `npm run typecheck`
+      - Linting: `npm run lint`
+      
+      **Test Commands:**
+      ```bash
+      npm test
+      npm run test:watch
+      npx vitest --ui
+      ```

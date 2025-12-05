@@ -1,0 +1,21 @@
+name: Auto-Format and Typecheck on Save
+description: Automatically format code and run type checking when TypeScript files are saved
+version: 1.0.0
+
+trigger:
+  type: file_save
+  filePattern: "**/*.{ts,tsx}"
+
+actions:
+  - type: command
+    name: Format Code
+    command: npx prettier --write {{file_path}}
+    continueOnError: true
+    
+  - type: command
+    name: Type Check
+    command: npx tsc --noEmit
+    continueOnError: true
+    
+  - type: message
+    content: "Code formatted and type-checked for {{file_path}}"

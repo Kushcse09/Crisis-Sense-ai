@@ -1,0 +1,26 @@
+name: Pre-Build Validation
+description: Run linting and type checking before building the application
+version: 1.0.0
+
+trigger:
+  type: manual
+  label: "Validate Build"
+
+actions:
+  - type: command
+    name: Lint Check
+    command: npm run lint
+    continueOnError: false
+    
+  - type: command
+    name: Type Check
+    command: npm run typecheck
+    continueOnError: false
+    
+  - type: message
+    content: "All validation checks passed. Ready to build!"
+    
+  - type: command
+    name: Build Application
+    command: npm run build
+    continueOnError: false

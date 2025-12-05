@@ -1,0 +1,34 @@
+name: Pre-Commit Validation
+description: Validate code quality before committing changes
+version: 1.0.0
+
+trigger:
+  type: manual
+  label: "Pre-Commit Check"
+
+actions:
+  - type: command
+    name: Run Linter
+    command: npm run lint
+    continueOnError: false
+    
+  - type: command
+    name: Type Check
+    command: npm run typecheck
+    continueOnError: false
+    
+  - type: command
+    name: Run Tests
+    command: npm test
+    continueOnError: false
+    
+  - type: message
+    content: |
+      Pre-commit validation passed!
+      
+      Checks completed:
+      - ESLint: No errors
+      - TypeScript: Types valid
+      - Tests: All passing
+      
+      Ready to commit your changes.

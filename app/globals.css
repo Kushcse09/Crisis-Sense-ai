@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 95%;
+
+    --card: 240 10% 6%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 240 10% 6%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 330 100% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 185 100% 50%;
+    --secondary-foreground: 240 10% 4%;
+
+    --muted: 240 10% 15%;
+    --muted-foreground: 240 5% 55%;
+
+    --accent: 120 100% 50%;
+    --accent-foreground: 240 10% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 10% 18%;
+    --input: 240 10% 18%;
+    --ring: 330 100% 60%;
+
+    --radius: 0.75rem;
+
+    /* Custom neon colors */
+    --neon-pink: 330 100% 60%;
+    --neon-cyan: 185 100% 50%;
+    --neon-green: 120 100% 50%;
+    --neon-purple: 270 100% 60%;
+    --neon-orange: 25 100% 55%;
+
+    /* Kiroween theme */
+    --kiroween-orange: #ff6b35;
+    --kiroween-purple: #8b5cf6;
+    --kiroween-fog: rgba(139, 92, 246, 0.05);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-card/60 backdrop-blur-xl border border-border/30 rounded-xl;
+  }
+
+  .neon-border {
+    @apply relative;
+    box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.3);
+  }
+
+  .neon-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-xl pointer-events-none;
+    box-shadow: 0 0 20px hsl(var(--neon-pink) / 0.5), 0 0 40px hsl(var(--neon-pink) / 0.3);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .neon-border:hover::before {
+    opacity: 1;
+  }
+
+  .glow-text-pink {
+    text-shadow: 0 0 10px hsl(var(--neon-pink) / 0.8), 0 0 30px hsl(var(--neon-pink) / 0.4);
+  }
+
+  .glow-text-cyan {
+    text-shadow: 0 0 10px hsl(var(--neon-cyan) / 0.8), 0 0 30px hsl(var(--neon-cyan) / 0.4);
+  }
+
+  .glow-text-green {
+    text-shadow: 0 0 10px hsl(var(--neon-green) / 0.8), 0 0 30px hsl(var(--neon-green) / 0.4);
+  }
+
+  .gradient-mesh {
+    background: 
+      radial-gradient(at 0% 0%, hsl(var(--neon-purple) / 0.15) 0, transparent 50%),
+      radial-gradient(at 100% 0%, hsl(var(--neon-pink) / 0.1) 0, transparent 50%),
+      radial-gradient(at 100% 100%, hsl(var(--neon-cyan) / 0.1) 0, transparent 50%),
+      radial-gradient(at 0% 100%, hsl(var(--neon-green) / 0.05) 0, transparent 50%);
+  }
+
+  .cyber-grid {
+    background-image: 
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+}
+
+@layer utilities {
+  .text-gradient-neon {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .glow-orange {
+    text-shadow: 0 0 10px var(--kiroween-orange), 0 0 20px var(--kiroween-orange);
+  }
+  
+  .glow-purple {
+    text-shadow: 0 0 10px var(--kiroween-purple), 0 0 20px var(--kiroween-purple);
+  }
+  
+  .flicker-danger {
+    animation: flicker 3s ease-in-out infinite;
+  }
+  
+  .pulse-danger {
+    animation: pulseDanger 2s ease-in-out infinite;
+  }
+}
+
+/* Kiroween Fog Overlay */
+body.kiroween-mode::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(ellipse at 20% 30%, var(--kiroween-fog) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, var(--kiroween-fog) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 107, 53, 0.03) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+  animation: fogDrift 20s ease-in-out infinite;
+}
+
+@keyframes fogDrift {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50% { opacity: 0.6; transform: translateY(-10px); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+  75% { opacity: 0.95; }
+}
+
+@keyframes pulseDanger {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(255, 51, 102, 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(255, 51, 102, 0.6), 0 0 60px rgba(255, 51, 102, 0.3);
+  }
+}
+
+/* AR Sphere Enhancements */
+.ar-sphere {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.ar-sphere:hover {
+  transform: scale(1.1) !important;
+}
+
+.ar-sphere.danger-glow {
+  filter: drop-shadow(0 0 20px var(--kiroween-orange));
+  animation: dangerPulse 2s ease-in-out infinite;
+}
+
+@keyframes dangerPulse {
+  0%, 100% { filter: drop-shadow(0 0 20px var(--kiroween-orange)); }
+  50% { filter: drop-shadow(0 0 40px var(--kiroween-orange)) brightness(1.2); }
+}
+
+/* Bat Icon Animation */
+.bat-icon {
+  animation: batFly 5s ease-in-out infinite;
+}
+
+@keyframes batFly {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(10px) translateY(-5px); }
+  75% { transform: translateX(-10px) translateY(5px); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
+}

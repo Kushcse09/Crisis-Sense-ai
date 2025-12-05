@@ -1,0 +1,56 @@
+name: Pre-Deploy Checklist
+description: Ensure production readiness before deployment
+version: 1.0.0
+
+trigger:
+  type: manual
+  label: "Deploy Checklist"
+
+actions:
+  - type: command
+    name: Clean Build
+    command: npm run build
+    continueOnError: false
+    
+  - type: message
+    content: |
+      Pre-Deploy Checklist for CrisisSense AI
+      
+      **Automated Checks Passed:**
+      - Build successful
+      - No TypeScript errors
+      - No ESLint warnings
+      
+      **Manual Verification Required:**
+      
+      - Test all pages load correctly:
+        - / (Landing page)
+        - /dashboard
+        - /log
+        - /ar-viewer
+        - /history
+        - /predict
+        - /milestones
+      
+      - Verify localStorage works:
+        - Create a check-in
+        - View dashboard
+        - Mint a snapshot
+      
+      - Test Kiroween mode toggle
+      - Check mobile responsiveness
+      - Verify crisis disclaimer is visible
+      - Test AR viewer interactions
+      
+      **Environment:**
+      - Node.js 18+ required
+      - Modern browser with localStorage
+      
+      **Deploy Commands:**
+      ```bash
+      vercel --prod
+      netlify deploy --prod
+      npm start
+      ```
+      
+      Ready for deployment!

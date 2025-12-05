@@ -1,0 +1,18 @@
+name: Generate Documentation
+description: Automatically generate documentation when spec files are updated
+version: 1.0.0
+
+trigger:
+  type: file_save
+  filePattern: ".kiro/specs/**/*.md"
+
+actions:
+  - type: message
+    content: |
+      Spec file updated: {{file_path}}
+      
+      Consider updating:
+      - Related implementation files
+      - Test cases
+      - API documentation
+      - README.md if public API changed

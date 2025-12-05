@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "crisis-sense": {
+      "command": "node",
+      "args": ["mcp/crisis-sense-server.js"],
+      "env": {
+        "CRISIS_SENSE_DATA_PATH": "./data"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "get_crisis_logs",
+        "get_prediction",
+        "get_insights",
+        "get_anomalies"
+      ]
+    }
+  }
+}

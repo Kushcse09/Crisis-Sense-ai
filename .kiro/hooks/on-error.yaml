@@ -1,0 +1,45 @@
+name: Error Handler
+description: Provide helpful guidance when errors occur during development
+version: 1.0.0
+
+trigger:
+  type: on_error
+  
+actions:
+  - type: message
+    content: |
+      Error Detected in CrisisSense AI
+      
+      Common fixes for this project:
+      
+      **TypeScript Errors:**
+      - Check types in `types/index.ts`
+      - Ensure all props are typed
+      - Run `npm run typecheck` for details
+      
+      **Import Errors:**
+      - Use `@/` alias for absolute imports
+      - Check file exists at specified path
+      - Verify export statements
+      
+      **Build Errors:**
+      - Clear `.next` folder: `rm -rf .next`
+      - Reinstall deps: `rm -rf node_modules && npm install`
+      - Check `next.config.js` for issues
+      
+      **Test Failures:**
+      - Run `npm test` to see failing tests
+      - Check test files in `tests/` directory
+      - Verify mock data matches expected types
+      
+      **AI Engine Errors:**
+      - Ensure logs array is not empty
+      - Check numeric values are in valid ranges
+      - Verify CrisisLog interface compliance
+      
+      **Blockchain Errors:**
+      - Check localStorage availability
+      - Verify snapshot data structure
+      - Ensure hash generation is deterministic
+      
+      Need more help? Check `.kiro/specs/` for detailed specifications.
